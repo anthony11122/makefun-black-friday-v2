@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSleuth — Black Friday deals, checked by hand</title>
+<meta name="description" content="Real Black Friday deals with the store, the price, when it was checked, where the price was read, and an honest verdict on whether the discount is real.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <div>
+        <p class="brand-name">DealSleuth</p>
+        <p class="brand-tag">Black Friday deals, checked by hand — with the receipts.</p>
+      </div>
+    </div>
+    <p class="checked-badge">Prices checked<br><strong>Sat, Nov 28, 2026</strong></p>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Every deal below was read on the store's own page.<br class="desktop-only"> And we say so when a &ldquo;deal&rdquo; isn't one.</h1>
+    <p class="hero-sub">Each listing shows the sale price, the usual price, the discount, when the price was checked, where it was read, and our honest verdict — including the ones we think are padded or routine. Where several stores sell the same product, we checked each store's price and line them up side by side, so the cheapest one is obvious.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</section>
+
+<div class="toolbar" role="search">
+  <div class="wrap toolbar-inner">
+    <label class="field grow">
+      <span class="field-label">Search deals</span>
+      <input id="q" type="search" placeholder="Try &ldquo;OLED&rdquo;, &ldquo;AirPods&rdquo;, &ldquo;Nintendo&rdquo;…" autocomplete="off">
+    </label>
+    <label class="field">
+      <span class="field-label">Store</span>
+      <select id="store"></select>
+    </label>
+    <label class="field">
+      <span class="field-label">Discount</span>
+      <select id="discount">
+        <option value="0">Any discount</option>
+        <option value="25">25% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+    </label>
+    <label class="field">
+      <span class="field-label">Sort by</span>
+      <select id="sort">
+        <option value="score">Best deal score</option>
+        <option value="discount">Biggest % off</option>
+        <option value="saving">Biggest $ saving</option>
+        <option value="priceAsc">Price: low to high</option>
+        <option value="priceDesc">Price: high to low</option>
+      </select>
+    </label>
+    <label class="toggle">
+      <input id="realOnly" type="checkbox">
+      <span>Hide weak deals</span>
+    </label>
+  </div>
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="best" id="bestWrap">
+    <h2>Today's best deals</h2>
+    <p class="best-sub">The five highest deal scores right now. The score is the discount percentage plus a verdict bonus (New low +25, Strong deal +15, Decent +5, Routine sale +0, Inflated anchor &minus;20), so a padded &ldquo;was&rdquo; price can't buy its way to the top.</p>
+    <div class="best-grid" id="bestGrid"></div>
+  </section>
+
+  <p class="result-count" id="resultCount"></p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <p class="empty" id="empty" hidden>No deals match that combination. <button type="button" id="reset">Clear the filters</button> and try again.</p>
+
+  <section class="compare-sec">
+    <h2>Same product, checked at several stores</h2>
+    <p class="compare-sub">For these products we read the price at every store that sells them and sorted cheapest first. The gap is real money: the same iPad is $379 at two stores, $379.99 at a third and $399 at a fourth, and the same AirPods Pro 3 are $149 in two places and $179.99 in another.</p>
+    <div id="compareTable"></div>
+  </section>
+
+  <section class="how">
+    <h2>How DealSleuth checks a deal</h2>
+    <div class="how-grid">
+      <div>
+        <h3>Read at the store</h3>
+        <p>Every price was read on the retailer's own product page, or in the named deal source on the card, on the date shown. No scraped feeds, no copied roundups without a store link behind them.</p>
+      </div>
+      <div>
+        <h3>Verdicts, honestly</h3>
+        <p><strong>New low</strong> — the lowest tracked price we could find. <strong>Strong deal</strong> — a deep, real cut. <strong>Decent</strong> — real but unremarkable. <strong>Routine sale</strong> — a price that comes back every event. <strong>Inflated anchor</strong> — the &ldquo;was&rdquo; price is doing the marketing.</p>
+      </div>
+      <div>
+        <h3>The deal score</h3>
+        <p>Score = the discount percentage, plus a verdict bonus: New low +25, Strong deal +15, Decent +5, Routine sale +0, Inflated anchor &minus;20, capped between 0 and 100. Best scores sort first, so padded percentages can't buy the top spot — a 49% &ldquo;discount&rdquo; against a price nobody paid scores worse than an honest 25% cut to a record low.</p>
+      </div>
+      <div>
+        <h3>Prices compared across stores</h3>
+        <p>For products sold by several stores we checked each store's price ourselves and show them side by side, cheapest first — on the cards, and in the comparison table above. A deal is only the best deal if no other store beats it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>DealSleuth</strong> — an independent Black Friday deal finder. Prices were checked on Sat, Nov 28, 2026 and can change or sell out; the price at the store when you buy is the one that counts. Store links go straight to the retailer's product page — no affiliate redirects.</p>
+  </div>
+</footer>
+</body>
+</html>
